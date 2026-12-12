@@ -1,8 +1,8 @@
-# ZCode Desktop Context
+# Exekiel Code Desktop Context
 
 ## 状态
 
-- 本文是 ZCode Desktop 输出呈现约束进入 Agent 上下文的当前功能规范。约束随环境公告发送，不进 system prompt。
+- 本文是 Exekiel Code Desktop 输出呈现约束进入 Agent 上下文的当前功能规范。约束随环境公告发送，不进 system prompt。
 - Desktop context 继续负责要求 Agent 输出 `::code-comment{...}`；Renderer 的解析、卡片和 Review 跳转由
   [Assistant Code Comment Cards](../ui/assistant-code-comment-cards.md) 独立规范，并受默认关闭的灰度能力控制。
 - Identity 中关于 terminal 展示的既有文案本阶段保持不变。
@@ -12,7 +12,7 @@
 | 字段     | 结论                                                                                    |
 | -------- | --------------------------------------------------------------------------------------- |
 | 改动层级 | presentation、runtime config                                                            |
-| 用户入口 | ZCode Desktop 本地 workspace、Desktop-attached SSH/WSL/Docker workspace                 |
+| 用户入口 | Exekiel Code Desktop 本地 workspace、Desktop-attached SSH/WSL/Docker workspace          |
 | 评估入口 | `zcode --surface desktop --prompt <text>`                                               |
 | 权威状态 | Services 根据可信宿主事实推导、并在 Agent 启动时冻结的 `presentationSurface`            |
 | 默认值   | `terminal`                                                                              |
@@ -23,7 +23,7 @@
 Desktop surface 使用独立的 `buildDesktopContextSection()`，并遵守以下元数据：
 
 ```text
-name: ZCode Desktop Context
+name: Exekiel Code Desktop Context
 source: desktop_context
 injectionTarget: meta_user
 cacheHint: dynamic
@@ -47,7 +47,7 @@ Files & URLs、Inline Code Comments 保持不变。见 `docs/specs/gen-ui-output
 启用且有目录时的正文：
 
 ```text
-# ZCode Desktop Context
+# Exekiel Code Desktop Context
 
 ### Interactive views
 - This Desktop host supports Gen UI: …
@@ -78,7 +78,7 @@ system        CLI Prefix / Agent Identity / Dynamic Behavior / Session Guidance 
                - Visualization directory for this session: <path>   ← 有 Gen UI 目录时
                - …
               （空行）
-              # ZCode Desktop Context                                  ← 仅 zcode_desktop
+              # Exekiel Code Desktop Context                                  ← 仅 zcode_desktop
               …
 ```
 
@@ -86,11 +86,11 @@ system        CLI Prefix / Agent Identity / Dynamic Behavior / Session Guidance 
 快照只比较模型。Desktop 段留在 system 时，灰度在两次启动之间翻转、或会话换到 terminal 恢复，
 快照仍发旧的 Desktop 段。放进环境公告后，变化按环境更新追加，已发出的前缀不变：
 
-| 上一次公告的 Desktop 形态    | 当前形态       | 追加内容                                                                                         |
-| ---------------------------- | -------------- | ------------------------------------------------------------------------------------------------ |
-| 无（含没有该字段的旧元数据） | 有 / 无 Gen UI | 整段 ZCode Desktop Context（当前写法；无 Gen UI 时省略 Interactive views）                       |
-| 有 Gen UI / 无 Gen UI        | 另一种         | 整段 ZCode Desktop Context（当前写法；无 Gen UI 时省略 Interactive views）                       |
-| 有 Gen UI / 无 Gen UI        | 无             | `The ZCode Desktop Context above no longer applies: this session is not shown in ZCode Desktop.` |
+| 上一次公告的 Desktop 形态    | 当前形态       | 追加内容                                                                                                       |
+| ---------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------- |
+| 无（含没有该字段的旧元数据） | 有 / 无 Gen UI | 整段 Exekiel Code Desktop Context（当前写法；无 Gen UI 时省略 Interactive views）                              |
+| 有 Gen UI / 无 Gen UI        | 另一种         | 整段 Exekiel Code Desktop Context（当前写法；无 Gen UI 时省略 Interactive views）                              |
+| 有 Gen UI / 无 Gen UI        | 无             | `The Exekiel Code Desktop Context above no longer applies: this session is not shown in Exekiel Code Desktop.` |
 
 只有 Desktop 段变化时，更新就是这段文字，不带 `# Environment update` 标题；环境条目同时变化时，
 文字排在条目之后，中间空一行。只换 Gen UI 目录（fork）时形态不变，只追加目录行。

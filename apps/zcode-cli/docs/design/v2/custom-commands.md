@@ -228,7 +228,7 @@ Dynamic expansion:
   resolved, whatever its source (project, user, or plugin). Resolution stays a
   pure text step: each block is rewritten into a hand-off note followed by a
   fenced `bash` block. The note says the step comes from the `/name` command
-  file and its `scope/source`, not from ZCode, and asks the model to run that
+  file and its `scope/source`, not from Exekiel Code, and asks the model to run that
   exact command with the `Bash` tool and use its output, unless it looks unsafe
   or unrelated to the user's request. The command then runs only as an ordinary
   `Bash` tool call, so plan mode, guarded checks, permission rules, hooks, and

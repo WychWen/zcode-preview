@@ -30,7 +30,7 @@ to this contract reach existing sessions only at those points; see
 | Dynamic Default Body | Code style, pronouns, risk, session guidance, memory, context management, finishing work, memory notes.       |
 
 The provider-visible `system[0]` CLI prefix is exactly
-`You are ZCode, an interactive agent`. The provider-visible static
+`You are Exekiel Code, an interactive agent`. The provider-visible static
 default body is a compact `system[1]` block after that short CLI prefix. It
 intentionally does not render `# Agent Identity` or separate `Task Behavior`,
 `Risky Actions`, or `Communication Style` headings. The legacy `task_behavior`,
@@ -255,6 +255,25 @@ The stable prompt must include guidance equivalent to:
   belong to the optional `session_context` user reminder.
 - Context-management guidance tells the agent to continue from summaries rather
   than stop early because compaction or summarization may happen.
+
+## Product Name in Provider-Visible Copy
+
+Provider-visible prompt copy (system blocks, context attachments, tool
+descriptions, subagent and workflow prompts, reminders, and built-in command
+prompts) names the product `Exekiel Code`. The name replaces the upstream
+`ZCode` only where it is prose the model or the user reads.
+
+The upstream name stays wherever it is an identifier rather than copy: package
+scopes (`@zcode/*`), the `zcode-agent` agent identity, protocol and log names
+(`ZCode Protocol`), on-disk paths (`~/.zcode`, `.zcode/`), `window.zcode`,
+CLI subcommands such as `zcode plugins validate`, and third-party
+`Modified by ZCode:` notices.
+
+The connectivity probe prompt (`You are ZCode connectivity probe.`) is a fixed
+connection-test contract, not product copy (see
+`docs/working-memory/provider-refactor/steps/todo-91-connectivity-probe-prompt-contract.md`):
+the account service may admit these requests by prompt whitelist, so its text
+stays unchanged.
 
 ## Tool Boundary
 

@@ -89,7 +89,7 @@ ZCode 需要把 schema gating 做成能力协商结果，而不是在 tool 内�
 - 压缩后的任务状态：compaction 补回运行中的 agent 和结束不到 30 秒的 agent（不分前台后台），文字不带输出文件路径。规则见 [rewind-compact](../rewind-compact.md) 的“后台任务状态”。
 - 后台终态通知（`<task-notification>`）：每个字段单独一行，顺序是 `task-id`、`tool-use-id`、`output-file`、`status`、`summary`、`note`、`result`、`usage`。只转义 `& < >`，引号和撇号原样保留。
   - `status` 只有 `completed`、`failed`、`killed` 三个值；子代理 parked 时的中间通知是 `parked`，见下文「子代理自己的后台工作」。
-  - summary：completed 是 `Agent "<description>" finished`；failed 是 `Agent "<description>" failed: <原因>`，原因为空或只有空白时写 `Unknown error`（结构化 error 相同）；killed 按停止者区分：模型用 TaskStop 停止是 `Agent "<description>" was stopped by ZCode`，用户在 App 里停止是 `… was stopped by user`，系统停止（rewind、闲时任务收尾等）是 `… was stopped`。
+  - summary：completed 是 `Agent "<description>" finished`；failed 是 `Agent "<description>" failed: <原因>`，原因为空或只有空白时写 `Unknown error`（结构化 error 相同）；killed 按停止者区分：模型用 TaskStop 停止是 `Agent "<description>" was stopped by Exekiel Code`，用户在 App 里停止是 `… was stopped by user`，系统停止（rewind、闲时任务收尾等）是 `… was stopped`。
   - `<note>` 每条都有，终态通知的固定文字：`A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.` 子代理 parked 时发的中间通知用另一句 summary 和 note，见下文「子代理自己的后台工作」。
   - `<result>`：completed 时是原始报告。failed 时是本次运行的部分报告：按"同步报告"的规则取本次运行最近一段非空 step 正文，与同步失败取同一段，但不套框架、不加截断说明；本次运行没有正文时不带 `<result>`。killed 不带 `<result>`。`task-id` 就是 agentId，父模型可以据此用 SendMessage 续接失败的子代理。
   - `<usage>` 只在 completed 和中间通知（`parked`）时出现：`<usage><subagent_tokens>N</subagent_tokens><tool_uses>N</tool_uses><duration_ms>N</duration_ms></usage>`，缺的字段不输出。
@@ -443,7 +443,7 @@ fork 会话：新 record + 新 runtime（登记表为空）── 复制来的�
   （读不到时按 child 判断）、child 也没有终态（最后一条 assistant 带错误，或不含工具调用且已完成；
   stream recovery 作废的半截回复不算）的后台 Agent，生成标准 local_agent
   通知（`status=failed`，失败原因固定为
-  `the ZCode runtime process exited before it finished`），前面一段说明「上一代 runtime 意外退出、
+  `the Exekiel Code runtime process exited before it finished`），前面一段说明「上一代 runtime 意外退出、
   这些后台 Agent 不会再回报，重新派发前先检查它们已做的改动」。恢复本身不开新轮：打开旧会话不消耗 token，也不在内存仍紧张时立刻
   重新派发；提醒在下一轮第一次请求前作为 `task_status` 隐藏提醒落盘并进入上下文，之后的恢复按
   transcript 中 `<task-notification>` 块里的 `task-id` 去重（无进展提醒也带 task-id，不算）。去重按「最近一次运行」：SendMessage 恢复沿用同一个 agentId，并在

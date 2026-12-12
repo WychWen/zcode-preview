@@ -187,7 +187,7 @@ needs-auth 段放在失败段之前：
 The following MCP servers require authentication before their tools can be used:
 <names>
 
-The authorization cannot be completed from this conversation. If the user's request depends on one of these servers (even if they didn't name it explicitly), or they ask about it, tell them that it needs to be authorized — via the MCP server settings in ZCode — and that the capability is unavailable until they do. Otherwise carry on with the request and do not mention these servers. Do not ask the user for authorization codes, tokens, or callback URLs.
+The authorization cannot be completed from this conversation. If the user's request depends on one of these servers (even if they didn't name it explicitly), or they ask about it, tell them that it needs to be authorized — via the MCP server settings in Exekiel Code — and that the capability is unavailable until they do. Otherwise carry on with the request and do not mention these servers. Do not ask the user for authorization codes, tokens, or callback URLs.
 ```
 
 超过 30 个名称时用 `, ` 连接并追加 `…and N more`。ToolSearch 无匹配结果只附 pending 与 failed 事实。
@@ -272,8 +272,8 @@ ToolSearch 即使只有 pending server 也可用。执行时读最新的作用�
   Connected (their tools are now available — call them directly): <names>
   Failed to connect: <names>
   Still connecting (try again or proceed without): <names>
-  Needs authentication (ask the user to authorize them in the ZCode MCP settings): <names>
-  Disabled (ask the user to enable them in the ZCode MCP settings): <names>
+  Needs authentication (ask the user to authorize them in the Exekiel Code MCP settings): <names>
+  Disabled (ask the user to enable them in the Exekiel Code MCP settings): <names>
   Unknown (no MCP server with this name is configured): <names>
   ```
 
