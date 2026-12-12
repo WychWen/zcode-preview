@@ -45,11 +45,22 @@ export async function activate(ctx) {
           : "app";
     ctx.slots.update(
       "status",
-      { text: `E2E #${clicks}`, tooltip: "E2E_EXT_TOOLTIP_CLICKED" },
+      {
+        text: `E2E #${clicks}`,
+        tooltip: "E2E_EXT_TOOLTIP_CLICKED",
+        // 奇数次点击切成实心，偶数次回到线框，后面的截图仍是线框。
+        iconVariant: clicks % 2 === 1 ? "filled" : "outline",
+      },
       scope,
     );
     ctx.log.info(`E2E_EXT_COMMAND_RUN scope=${call.scope.kind} clicks=${clicks}`);
   });
+  // 图标形态只接受协议里的三个取值（docs/plugins/extension-host.md §6），非法值在扩展进程内就被拒。
+  try {
+    ctx.slots.update("status", { iconVariant: "blink" });
+  } catch (error) {
+    ctx.log.info(`E2E_EXT_ICON_VARIANT_INVALID ${error?.code}`);
+  }
   ctx.slots.update("status", { text: "E2E ok", tooltip: "E2E_EXT_TOOLTIP" });
   // 启动页条目 open-panel 的视图：扩展进程停止后条目照常显示，但打不开（§16.1）。
   ctx.views.register("panel", { entry: "./view.html" });

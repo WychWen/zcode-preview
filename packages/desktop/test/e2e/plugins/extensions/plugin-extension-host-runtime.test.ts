@@ -174,6 +174,23 @@ async function waitForSlotText(itemId: string, text: string | null, timeout = 30
   });
 }
 
+/** composer.status 条目的图标形态：扩展设置的 `iconVariant` 与壳层给出的填充（docs/plugins/extension-host.md §6）。 */
+async function readSlotIconVariant(): Promise<{ variant: string | null; fill: string | null }> {
+  return browser.execute(
+    (testId, id) => {
+      const icon = document.querySelector<SVGElement>(
+        `[data-testid="${testId}"][data-extension-item="${id}"] [data-icon-variant]`,
+      );
+      return {
+        variant: icon?.getAttribute("data-icon-variant") ?? null,
+        fill: icon?.getAttribute("fill") ?? null,
+      };
+    },
+    TID_EXTENSION_COMPOSER_STATUS,
+    STATUS_ITEM,
+  );
+}
+
 async function clickSlot(itemId: string): Promise<void> {
   await browser.execute(
     (testId, id) => {
@@ -387,16 +404,33 @@ describe("PLM-EXT-2A 扩展进程基础设施与插槽", () => {
     );
     expect(evidence.commandLog).toContain("scope=session");
 
+    // 图标形态随动态值切换：filled 把白名单图标填成 currentColor，outline 保持线框。
+    evidence.iconVariantAfterClick = await readSlotIconVariant();
+    expect(evidence.iconVariantAfterClick).toEqual({ variant: "filled", fill: "currentColor" });
+    // 再点一次回到线框：后面的截图与窄工具栏收起仍看线框形态。
+    await clickSlot(STATUS_ITEM);
+    await waitForSlotText(STATUS_ITEM, "E2E #2");
+    evidence.iconVariantAfterSecondClick = await readSlotIconVariant();
+    expect(evidence.iconVariantAfterSecondClick).toEqual({
+      variant: "outline",
+      fill: "transparent",
+    });
+
     // 运行时护栏：ctx 冻结、process.exit 被拦截、未声明 id 抛 not-declared、未捕获错误归因插件。
     const guardLines = (await readMainLog()).slice(logCursor);
     evidence.guards = guardLines.filter((line) =>
-      /E2E_EXT_(CTX_FROZEN|EXIT_BLOCKED|NOT_DECLARED)|E2E_EXT_UNCAUGHT/.test(line),
+      /E2E_EXT_(CTX_FROZEN|EXIT_BLOCKED|NOT_DECLARED|ICON_VARIANT_INVALID)|E2E_EXT_UNCAUGHT/.test(
+        line,
+      ),
     );
     expect(guardLines.some((line) => line.includes("E2E_EXT_CTX_FROZEN true"))).toBe(true);
     expect(guardLines.some((line) => line.includes("E2E_EXT_EXIT_BLOCKED internal"))).toBe(true);
     expect(guardLines.some((line) => line.includes("E2E_EXT_NOT_DECLARED not-declared"))).toBe(
       true,
     );
+    expect(
+      guardLines.some((line) => line.includes("E2E_EXT_ICON_VARIANT_INVALID invalid-input")),
+    ).toBe(true);
     await waitForLog(
       (line) =>
         line.includes("[e2e-ext-status@inline] uncaught exception") &&

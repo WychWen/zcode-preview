@@ -24,7 +24,7 @@ import {
 
 // PLM-EXT-STORE（docs/plugins/plugin-publishing.md §4.3–4.4）：商店按插件 API 版本挡住不兼容的扩展插件，
 // 安装前在详情页显示「含常驻代码」与申请的权限。本地市场四个插件：
-// - ok：engines ^1.4.0（App 的 EXTENSION_API_VERSION 是 1.4.0），申请完全访问与系统通知，可以装；
+// - ok：engines ^1.4.0（App 的 EXTENSION_API_VERSION 是 1.5.0），申请完全访问与系统通知，可以装；
 // - future：engines ^99.0.0，商店显示「需要更新 ZCode」，不能装；
 // - installed：先装兼容的 1.0.0，目录再升到不兼容的 2.0.0：不显示更新，「全部更新」跳过它；
 // - plain：不带扩展，安装与更新行为不变。

@@ -63,6 +63,13 @@ const EXTENSION_ICONS: Readonly<Record<string, LucideIcon>> = {
   zap: ZapIcon,
 };
 
+/** 有成对形态的白名单图标（动态值 `iconVariant: "double"`，docs/plugins/extension-host.md §6）；其余图标按实心渲染。 */
+const PAIRED_EXTENSION_ICONS: ReadonlySet<string> = new Set(["zap"]);
+
 export function resolveExtensionIcon(name: string | undefined): LucideIcon {
   return (name && EXTENSION_ICONS[name]) || PuzzleIcon;
+}
+
+export function hasExtensionIconPair(name: string | undefined): boolean {
+  return name !== undefined && PAIRED_EXTENSION_ICONS.has(name);
 }

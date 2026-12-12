@@ -90,11 +90,20 @@ export const slotBadgeSchema = z.union([
 ]);
 export type SlotBadge = z.infer<typeof slotBadgeSchema>;
 
+/**
+ * 条目图标的形态（动态值 `iconVariant`）。图形由壳层内置，扩展只选形态：outline 是清单声明的
+ * 白名单图标的线框（缺省）；filled 是同一图标填充 currentColor；double 是该图标的成对形态，
+ * 目前只有 zap（两个实心闪电），其他图标按 filled 渲染。
+ */
+export const slotIconVariantSchema = z.enum(["outline", "filled", "double"]);
+export type SlotIconVariant = z.infer<typeof slotIconVariantSchema>;
+
 export const slotValueSchema = z.strictObject({
   text: z.string().max(SLOT_TEXT_MAX_LENGTH).optional(),
   tooltip: z.string().max(SLOT_TOOLTIP_MAX_LENGTH).optional(),
   visible: z.boolean().optional(),
   badge: slotBadgeSchema.optional(),
+  iconVariant: slotIconVariantSchema.optional(),
 });
 export type SlotValue = z.infer<typeof slotValueSchema>;
 
@@ -104,10 +113,11 @@ export const slotItemPatchSchema = z.strictObject({
   tooltip: z.string().max(SLOT_TOOLTIP_MAX_LENGTH).nullable().optional(),
   visible: z.boolean().nullable().optional(),
   badge: slotBadgeSchema.nullable().optional(),
+  iconVariant: slotIconVariantSchema.nullable().optional(),
 });
 export type SlotItemPatch = z.infer<typeof slotItemPatchSchema>;
 
-const SLOT_VALUE_FIELDS = ["text", "tooltip", "visible", "badge"] as const;
+const SLOT_VALUE_FIELDS = ["text", "tooltip", "visible", "badge", "iconVariant"] as const;
 
 /** 把补丁合入某个作用域的当前值；结果为空时返回 null（删除该作用域的值）。 */
 export function applySlotPatch(

@@ -90,22 +90,22 @@ Electron Main
 
 ### 3.4 数据归属（唯一事实源）
 
-| 数据                                                             | 唯一 owner                                                                          | 其他方怎么拿                                                                                    |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 插件清单、启用状态、`userConfig` 值                              | CLI（`plugins/list`；普通值在 `~/.zcode/cli/config.json`，敏感值在私有文件，§16.7） | 清单与启用状态：Window Host 读出后推给扩展进程；设置值：扩展经能力 `settings.*` 按需读（§16.7） |
-| 插件清单「变了」                                                 | Window Host 的插件管理服务（安装、卸载、启停、配置都经过它）                        | Window Host 操作成功后重推                                                                      |
-| 静态声明：`slots`、命令、视图、清单状态（invalid、incompatible） | Window Host 的 `extensions-service`（§16.1）                                        | 带 `rev` 的整份静态表，推给 Renderer；合法兼容的扩展声明推给扩展进程                            |
-| 扩展运行状态（activating、active、failed）                       | 扩展进程                                                                            | 带 `gen`/`rev` 的整份快照，推给 Window Host，再推给 Renderer                                    |
-| 插槽动态值（`text`、`tooltip`、`visible`）                       | 扩展进程                                                                            | 按「条目 + 作用域」推增量，与快照共用 `rev`（§6）                                               |
-| context 组成                                                     | CLI（`buildContextUsageSnapshot`）                                                  | Window Host 转发变更通知（只带修订号），扩展按需拉取                                            |
-| 生成速率                                                         | CLI 遥测事实 → Window Host 聚合（只此一处）                                         | 有扩展订阅时，Window Host 推给扩展进程                                                          |
-| 屏幕上的会话（窗格、是否草稿、焦点）                             | Renderer                                                                            | Renderer 报告给 Window Host；扩展经 `workbench` 能力读                                          |
-| App 环境（界面语言）                                             | Renderer                                                                            | Renderer 报告给 Window Host；扩展经 `env` 能力读（§16.11）                                      |
-| 草稿的所选模型                                                   | Renderer（发送前不下发 CLI，`v4/SessionPane.tsx:4895-4897`）                        | Renderer 报告给 Window Host，只用于 context 预演查询（§9）                                      |
-| 正式会话的模型                                                   | CLI                                                                                 | 随 context 组成、生成速率一起返回                                                               |
-| 侧栏标签（含扩展视图标签）                                       | Renderer（`hooks/useAppPanels.ts:285`，只在内存）                                   | 扩展经 `views.open` 能力请 Renderer 打开                                                        |
-| 扩展进程状态（运行、重启中、已停止）                             | Main 的监管器（它决定是否重启）                                                     | Main 经 parentPort 推给 Window Host                                                             |
-| 扩展日志缓冲（最近 2000 条）                                     | Main 的监管器（§16.8）                                                              | Main 推追加的批次；快照经 Window Host 转发                                                      |
+| 数据                                                               | 唯一 owner                                                                          | 其他方怎么拿                                                                                    |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 插件清单、启用状态、`userConfig` 值                                | CLI（`plugins/list`；普通值在 `~/.zcode/cli/config.json`，敏感值在私有文件，§16.7） | 清单与启用状态：Window Host 读出后推给扩展进程；设置值：扩展经能力 `settings.*` 按需读（§16.7） |
+| 插件清单「变了」                                                   | Window Host 的插件管理服务（安装、卸载、启停、配置都经过它）                        | Window Host 操作成功后重推                                                                      |
+| 静态声明：`slots`、命令、视图、清单状态（invalid、incompatible）   | Window Host 的 `extensions-service`（§16.1）                                        | 带 `rev` 的整份静态表，推给 Renderer；合法兼容的扩展声明推给扩展进程                            |
+| 扩展运行状态（activating、active、failed）                         | 扩展进程                                                                            | 带 `gen`/`rev` 的整份快照，推给 Window Host，再推给 Renderer                                    |
+| 插槽动态值（`text`、`tooltip`、`visible`、`badge`、`iconVariant`） | 扩展进程                                                                            | 按「条目 + 作用域」推增量，与快照共用 `rev`（§6）                                               |
+| context 组成                                                       | CLI（`buildContextUsageSnapshot`）                                                  | Window Host 转发变更通知（只带修订号），扩展按需拉取                                            |
+| 生成速率                                                           | CLI 遥测事实 → Window Host 聚合（只此一处）                                         | 有扩展订阅时，Window Host 推给扩展进程                                                          |
+| 屏幕上的会话（窗格、是否草稿、焦点）                               | Renderer                                                                            | Renderer 报告给 Window Host；扩展经 `workbench` 能力读                                          |
+| App 环境（界面语言）                                               | Renderer                                                                            | Renderer 报告给 Window Host；扩展经 `env` 能力读（§16.11）                                      |
+| 草稿的所选模型                                                     | Renderer（发送前不下发 CLI，`v4/SessionPane.tsx:4895-4897`）                        | Renderer 报告给 Window Host，只用于 context 预演查询（§9）                                      |
+| 正式会话的模型                                                     | CLI                                                                                 | 随 context 组成、生成速率一起返回                                                               |
+| 侧栏标签（含扩展视图标签）                                         | Renderer（`hooks/useAppPanels.ts:285`，只在内存）                                   | 扩展经 `views.open` 能力请 Renderer 打开                                                        |
+| 扩展进程状态（运行、重启中、已停止）                               | Main 的监管器（它决定是否重启）                                                     | Main 经 parentPort 推给 Window Host                                                             |
+| 扩展日志缓冲（最近 2000 条）                                       | Main 的监管器（§16.8）                                                              | Main 推追加的批次；快照经 Window Host 转发                                                      |
 
 规则：
 
@@ -257,12 +257,13 @@ Window Host ──静态表───► Renderer    插槽条目、命令、视�
 | `composer.status`   | 输入框工具栏，上下文用量圆环左边         | 图标 + 短文字 + 悬停说明，点击执行命令 | command       | 会话（草稿为预热会话） | 1          |
 | `sidePane.launcher` | 右侧面板「新标签页」启动页的「扩展」分区 | 视图条目：点击打开扩展视图             | view          | 工作区                 | 5          |
 
-- 壳层组件渲染条目。扩展只提供标题、图标、排序和动态值（`text`、`tooltip`、`visible`）。
+- 壳层组件渲染条目。扩展只提供标题、图标、排序和动态值（`text`、`tooltip`、`visible`、`badge`、`iconVariant`）。
 - 清单顶层 `slots` 里的条目：`{ id, target, icon?, title?, order? }`，`target` 只有一个键（§16.2）。条目 `id` 在插件内跨插槽唯一。
 - 动态值长度上限：`text` 40 字符，`tooltip` 200 字符；超出时 `slots.update` 抛 `invalid-input`。
 - 动态值按作用域存放：`app`、`ws:<workspaceKey>`、`session:<sessionId>`。渲染时逐字段合并，优先级会话 > 工作区 > App。
 - 动态值只在扩展进程内存里。扩展进程重启后清空，由扩展重新设置。
 - `composer.status` 只在设置了 `text` 时显示。
+- 图标形态（API 1.5.0）：动态值 `iconVariant` 取 `outline`（线框，缺省）、`filled`（实心）或 `double`（成对形态）；补丁里写 `iconVariant: null` 回到线框，其他取值抛 `invalid-input`。字段对所有插槽通用，目前只有 `composer.status` 渲染它。图形由壳层内置，扩展不提供 SVG：`filled` 是清单声明的白名单图标填充 `currentColor`；`double` 目前只有 `zap`（同一个 14px 盒子里两个实心闪电），其他图标按 `filled` 渲染。`outline` 保持辅助文字色，其余两种图标改用主文字色，只作用于图标，文字颜色不变；三种形态占同一个盒子，按钮尺寸不变。线框与实心之间是 150ms 的颜色过渡，成对形态直接切换。E2E `plugin-extension-host-runtime` 在点击后断言 `data-icon-variant` 与非法值被拒；`zap` 的成对形态由桌面验收覆盖（明暗主题、窄工具栏）。
 
 **动态值与快照分开推送。** 生成速率每秒最多更新 2 次。如果每次都推整份贡献表，整张表要过两跳，所有插槽组件都要重渲染。条目本身是静态声明，在 Window Host 的静态表里（§16.1），不在贡献表里。
 
