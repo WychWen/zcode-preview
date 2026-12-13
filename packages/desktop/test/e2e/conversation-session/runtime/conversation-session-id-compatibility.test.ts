@@ -140,7 +140,7 @@ describe("SID01–SID05: 会话 ID 创建、历史引用和完整重启恢复", 
         {
           includes: [
             `E2E_SID_REFERENCE_${index}`,
-            "The user referenced prior Exekiel Code session(s)",
+            "The user referenced prior ZCode Preview session(s)",
             id,
           ],
           excludes: ["Generate a concise title"],
@@ -222,7 +222,7 @@ describe("SID01–SID05: 会话 ID 创建、历史引用和完整重启恢复", 
           {
             includes: [
               `E2E_SID_MOBILE_${index}`,
-              "The user referenced prior Exekiel Code session(s)",
+              "The user referenced prior ZCode Preview session(s)",
               id,
             ],
             excludes: ["Generate a concise title"],

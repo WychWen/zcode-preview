@@ -104,6 +104,6 @@ function formatPathReferenceReason(reason: PathReferenceReason): string {
   if (reason === "pdf_too_large") return "the PDF is larger than the inline PDF input limit";
   if (reason === "text_too_large") return "the text file is larger than the inline text budget";
   if (reason === "video_too_large")
-    return "the video is larger than the Exekiel Code video input limit";
+    return "the video is larger than the ZCode Preview video input limit";
   return "the file is not a known text attachment";
 }

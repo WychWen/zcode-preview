@@ -235,7 +235,7 @@ Message from coordinator:
         "The coordinator sent a message while you were working:",
       );
       expect(wireText(lastInput.content)).not.toContain(
-        "Another Exekiel Code session sent a message:",
+        "Another ZCode Preview session sent a message:",
       );
       for (const [marker, body] of [
         [guideOneMarker, `${guideOneMarker}: apply the first guide after the Read result batch.`],

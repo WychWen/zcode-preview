@@ -43,9 +43,9 @@ const RESULT_GROUPS = [
   ["stillPending", "Still connecting (try again or proceed without)"],
   [
     "needsAuth",
-    "Needs authentication (ask the user to authorize them in the Exekiel Code MCP settings)",
+    "Needs authentication (ask the user to authorize them in the ZCode Preview MCP settings)",
   ],
-  ["disabled", "Disabled (ask the user to enable them in the Exekiel Code MCP settings)"],
+  ["disabled", "Disabled (ask the user to enable them in the ZCode Preview MCP settings)"],
   ["unknown", "Unknown (no MCP server with this name is configured)"],
 ] as const;
 

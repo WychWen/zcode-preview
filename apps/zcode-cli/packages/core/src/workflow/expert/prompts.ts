@@ -28,7 +28,7 @@ export function buildPhasePrompt(
         ]
       : [];
   return [
-    `You are running the Exekiel Code workflow phase: ${definition.phase}.`,
+    `You are running the ZCode Preview workflow phase: ${definition.phase}.`,
     `Workflow run: ${snapshot.runId}`,
     `Working directory: ${snapshot.cwd}`,
     "",
@@ -63,7 +63,7 @@ export function buildScheduledNodePrompt(
     .map((artifact) => `- ${artifact.label}: ${artifact.path}`)
     .join("\n");
   return [
-    `You are running an Exekiel Code workflow node inside phase: ${definition.phase}.`,
+    `You are running a ZCode Preview workflow node inside phase: ${definition.phase}.`,
     `Workflow run: ${snapshot.runId}`,
     `Working directory: ${snapshot.cwd}`,
     "",

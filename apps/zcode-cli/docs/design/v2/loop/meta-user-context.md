@@ -261,7 +261,7 @@ workspace labels say `project instructions, checked into the codebase`.
 The Memory index retains its existing auto-memory label and cleaning policy.
 
 `session_context` currently supports only `gitStatus`. It renders the context
-intro, `# gitStatus`, the initial snapshot, and the product-neutral Exekiel Code
+intro, `# gitStatus`, the initial snapshot, and the product-neutral ZCode Preview
 attachment notice without indentation. Git is decided once per context window
 (the history since the session start or since the last compaction), and the
 decision looks only at history. Before a model request: history already holds a
@@ -374,14 +374,14 @@ no model identity or Git details. The run's additional directories
 resumed) follow the repository bullet as ` - Additional working directories:`
 with one `  - <path>` line per path, in configured order; an empty list emits
 nothing. Ordinary subagents do not inherit the list. When the run is shown in
-Exekiel Code Desktop (presentation surface `zcode_desktop`, and the context builder
+ZCode Preview Desktop (presentation surface `zcode_desktop`, and the context builder
 adds the `desktop_context` section: not with a custom system prompt, for a
-workflow actor or for a subagent), the environment carries the Exekiel Code Desktop
+workflow actor or for a subagent), the environment carries the ZCode Preview Desktop
 part. Its snapshot records `desktopContext: true`; when the host supplies a Gen
 UI output directory, the session's directory follows as
 ` - Visualization directory for this session: <path>`; otherwise the bullet is
-absent. After the last bullet, the full block adds a blank line and the Exekiel
-Code Desktop Context text (`docs/desktop/zcode-desktop-context.md`), whose Gen UI
+absent. After the last bullet, the full block adds a blank line and the ZCode
+Preview Desktop Context text (`docs/desktop/zcode-desktop-context.md`), whose Gen UI
 paragraph has two forms: with a directory and without one. Surface, rollout
 switch, Gen UI availability and the directory are process or session facts, so
 the system prompt holds none of them; a prompt snapshot can stay unchanged
@@ -599,12 +599,12 @@ validated in that experiment (1.3% / 0.3% on the held-out set), where it stood a
 its own paragraph before the `# Environment` heading. The English wording and
 the placement inside the Shell bullet are product decisions and were not part of
 the experiment.
-The Exekiel Code Desktop part is compared by its form: none, with a Gen UI directory,
+The ZCode Preview Desktop part is compared by its form: none, with a Gen UI directory,
 or without one; older metadata has no `desktopContext` and counts as none. A
 changed form is added after the bullets, with a blank line between: the whole
-Exekiel Code Desktop Context text in the new form or, when the run is no longer shown
-in Exekiel Code Desktop,
-`The Exekiel Code Desktop Context above no longer applies: this session is not shown in Exekiel Code Desktop.`
+ZCode Preview Desktop Context text in the new form or, when the run is no longer shown
+in ZCode Preview Desktop,
+`The ZCode Preview Desktop Context above no longer applies: this session is not shown in ZCode Preview Desktop.`
 When only the Desktop part changed, the update is that text alone, without the
 `# Environment update` heading. A fork that changes only the directory keeps
 the form. Returning to an earlier directory

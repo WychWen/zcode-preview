@@ -186,7 +186,7 @@ describe("subagent background notifications", () => {
       [
         ...header,
         "<status>killed</status>",
-        '<summary>Agent "Review "auth" changes" was stopped by Exekiel Code</summary>',
+        '<summary>Agent "Review "auth" changes" was stopped by ZCode Preview</summary>',
         note,
         "</task-notification>",
       ].join("\n"),

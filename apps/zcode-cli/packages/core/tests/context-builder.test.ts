@@ -125,12 +125,12 @@ describe("ContextBuilder meta user context", () => {
       false,
       false,
     ]);
-    expect(result.systemMessages[0]?.content).toBe("You are Exekiel Code, an interactive agent");
+    expect(result.systemMessages[0]?.content).toBe("You are ZCode Preview, an interactive agent");
 
     const stableBody = String(result.systemMessages[1]?.content ?? "");
     expect(stableBody).toMatch(/^\n?You are an agent working with the user toward their goals/);
     expect(stableBody).not.toContain("# Agent Identity");
-    expect(stableBody).not.toContain("You are Exekiel Code, an interactive agent");
+    expect(stableBody).not.toContain("You are ZCode Preview, an interactive agent");
     expect(stableBody).toContain("# Harness");
     const harnessBullets = stableBody.split("# Harness\n")[1]?.split("\n") ?? [];
     expect(harnessBullets).toHaveLength(5);
@@ -272,7 +272,7 @@ describe("ContextBuilder meta user context", () => {
     }
   });
 
-  it("keeps the Exekiel Code Desktop Context as a runtime-announced section outside the system prompt", () => {
+  it("keeps the ZCode Preview Desktop Context as a runtime-announced section outside the system prompt", () => {
     const result = createContextBuilder({
       workingDirectory: "/workspace",
       presentationSurface: "zcode_desktop",
@@ -292,14 +292,14 @@ describe("ContextBuilder meta user context", () => {
     // 修复原因：Desktop 段原来在 system 里；system 由 prompt 快照冻结，呈现面或灰度在两次启动之间变化时
     // 仍发旧的段。现在正文随环境公告发送，builder 只保留 section 作开关与用量统计。
     expect(desktopSections[0]).toMatchObject({
-      name: "Exekiel Code Desktop Context",
+      name: "ZCode Preview Desktop Context",
       source: "desktop_context",
       injectionTarget: "meta_user",
       cacheHint: "dynamic",
     });
     expect(desktopSections[0]?.content).toBe(
       [
-        "# Exekiel Code Desktop Context",
+        "# ZCode Preview Desktop Context",
         "",
         "### Files & URLs",
         "- Return local web URLs as Markdown links (e.g., [label](http://127.0.0.1:8080)).",
@@ -317,9 +317,9 @@ describe("ContextBuilder meta user context", () => {
       ].join("\n"),
     );
 
-    expect(JSON.stringify(result.systemMessages)).not.toContain("Exekiel Code Desktop Context");
+    expect(JSON.stringify(result.systemMessages)).not.toContain("ZCode Preview Desktop Context");
     expect(JSON.stringify(result.metaUserAttachments)).not.toContain(
-      "Exekiel Code Desktop Context",
+      "ZCode Preview Desktop Context",
     );
   });
 
@@ -354,7 +354,7 @@ describe("ContextBuilder meta user context", () => {
       cliPrefixPrompt: "legacy override",
     } as any).build();
 
-    expect(result.systemMessages[0]?.content).toBe("You are Exekiel Code, an interactive agent");
+    expect(result.systemMessages[0]?.content).toBe("You are ZCode Preview, an interactive agent");
   });
 
   it("covers default body safety, runtime, and tool-guidance semantic anchors", () => {
@@ -476,7 +476,7 @@ describe("ContextBuilder meta user context", () => {
     expect(result.metaUserAttachments.map((attachment) => attachment.source)).toEqual([
       "context_prefix",
     ]);
-    expect(result.systemMessages[0]?.content).toBe("You are Exekiel Code, an interactive agent");
+    expect(result.systemMessages[0]?.content).toBe("You are ZCode Preview, an interactive agent");
     expect(result.systemMessages[1]?.content).toBe("\nYou are concise for this task.");
     expect(result.sections.some((section) => section.source === "env_info")).toBe(true);
     const meta = metaAttachment(result, "context_prefix");
@@ -904,10 +904,10 @@ describe("ContextBuilder meta user context", () => {
     const stableBody = result.systemMessages[1]?.content ?? "";
     const dynamicSystem = result.systemMessages[2]?.content ?? "";
     const meta = metaAttachment(result, "context_prefix");
-    expect(cliPrefix).toBe("You are Exekiel Code, an interactive agent");
+    expect(cliPrefix).toBe("You are ZCode Preview, an interactive agent");
     expect(stableBody).not.toContain("# Agent Identity");
     expect(stableBody).toMatch(/^\n?You are an agent working with the user toward their goals/);
-    expect(stableBody).not.toContain("You are Exekiel Code, an interactive agent");
+    expect(stableBody).not.toContain("You are ZCode Preview, an interactive agent");
     expect(stableBody).toContain("# Harness");
     expect(stableBody).not.toContain("# Session-specific guidance");
     expect(stableBody).not.toContain("# Environment");
@@ -1129,7 +1129,7 @@ describe("ContextBuilder meta user context", () => {
       "system",
     ]);
     expect(result.metaUserAttachments).toEqual([]);
-    expect(result.systemMessages[0]?.content).toBe("You are Exekiel Code, an interactive agent");
+    expect(result.systemMessages[0]?.content).toBe("You are ZCode Preview, an interactive agent");
     expect(result.systemMessages[1]?.content).not.toContain("# Agent Identity");
     expect(result.systemMessages[1]?.content).toMatch(
       /^\n?You are an agent working with the user toward their goals/,
@@ -1403,7 +1403,7 @@ describe("ContextBuilder meta user context", () => {
         "",
         "Recent commits:\ned2cac59d Merge branch 'feat/trajectory' of https://example.com/team/project into feat/trajectory\n07957b58c chore: update doc",
         "",
-        "Exekiel Code attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.",
+        "ZCode Preview attached this context automatically; it isn't part of the user's message. It describes the user's own account and workspace, so they don't need it reported back.",
       ].join("\n"),
     );
     expect(
@@ -1448,16 +1448,16 @@ describe("ContextBuilder meta user context", () => {
     expect(section?.content).not.toContain("Recent commits:\n(none)");
   });
 
-  it("renders the fixed Exekiel Code CLI prefix and identity body without duplication", () => {
+  it("renders the fixed ZCode Preview CLI prefix and identity body without duplication", () => {
     const prefixSection = buildCliPrefixSection();
     const identitySection = buildIdentitySection();
 
-    expect(prefixSection.content).toBe("You are Exekiel Code, an interactive agent");
+    expect(prefixSection.content).toBe("You are ZCode Preview, an interactive agent");
     expect(identitySection.content).toMatch(
       /^\n?You are an agent working with the user toward their goals/,
     );
     expect(identitySection.content).not.toContain("# Agent Identity");
-    expect(identitySection.content).not.toContain("You are Exekiel Code, an interactive agent");
+    expect(identitySection.content).not.toContain("You are ZCode Preview, an interactive agent");
     expect(`${prefixSection.content}\n${identitySection.content}`).not.toContain("${");
     expect(`${prefixSection.content}\n${identitySection.content}`).not.toContain("an AI assistant");
   });
@@ -1616,7 +1616,7 @@ describe("context builder — workflow actor identity", () => {
     expect(text).not.toContain(EXPECTED_PRONOUNS_PROMPT);
     expect(text).not.toContain("For actions that are hard to reverse");
     expect(text).not.toContain("# Session-specific guidance");
-    expect(text).not.toContain("Exekiel Code Desktop");
+    expect(text).not.toContain("ZCode Preview Desktop");
     // 后续段照常。
     expect(text).not.toContain("# Environment");
   });
@@ -1666,7 +1666,7 @@ describe("context builder — workflow actor identity", () => {
     ).toBe(true);
     expect(result.sections.map((section) => section.source)).not.toContain("cli_prefix");
     expect(result.systemMessages.map((m) => String(m.content)).join("\n")).not.toContain(
-      "You are Exekiel Code, an interactive agent",
+      "You are ZCode Preview, an interactive agent",
     );
   });
 

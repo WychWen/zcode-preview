@@ -1,12 +1,12 @@
 ---
 name: zcode-large-task-fixture
-description: Generate, verify, or remove large synthetic Exekiel Code task fixtures in local ~/.zcode persistence for UI/session performance testing. Use when testing big conversation/task rendering, task list performance, snapshot recovery, tool-call rendering, reasoning, patches, todos, and model usage without spending time chatting manually.
+description: Generate, verify, or remove large synthetic ZCode Preview task fixtures in local ~/.zcode persistence for UI/session performance testing. Use when testing big conversation/task rendering, task list performance, snapshot recovery, tool-call rendering, reasoning, patches, todos, and model usage without spending time chatting manually.
 disable-model-invocation: true
 ---
 
-# Exekiel Code Large Task Fixture
+# ZCode Preview Large Task Fixture
 
-Use this skill to create a large local task that behaves like a long-running Exekiel Code Agent task.
+Use this skill to create a large local task that behaves like a long-running ZCode Preview Agent task.
 It writes both persistence layers:
 
 - App task index: `~/.zcode/v2/tasks-index.sqlite`

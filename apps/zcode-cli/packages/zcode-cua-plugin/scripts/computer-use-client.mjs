@@ -891,7 +891,7 @@ export async function setupComputerUseRuntime({ globals }) {
   const bridge = globals[BRIDGE_SYMBOL];
   if (!bridge || typeof bridge !== "object" || typeof bridge.call !== "function") {
     throw new Error(
-      "Computer Use runtime bridge is unavailable. Use Computer Use from an Exekiel Code desktop or shared-host session.",
+      "Computer Use runtime bridge is unavailable. Use Computer Use from a ZCode Preview desktop or shared-host session.",
     );
   }
   bridge.assertAvailable?.();
